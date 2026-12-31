@@ -172,6 +172,16 @@ body.modal-open{ overflow:hidden; }
   .nav-inner{ padding:0 16px; }
   .container{ padding:0 18px; }
 }
+.map-cover{ background:#fff; }
+.map-cover img{ object-fit:contain; }
+.map-card:hover .map-cover img{ transform:none; }
+.map-card:focus-visible, .zoom-box:focus-visible, .full-link:focus-visible{ outline:3px solid var(--accent); outline-offset:2px; }
+.modal-content{ max-width:1200px; }
+.zoom-box{ flex:none; height:65vh; overflow:auto; background:#fff; cursor:zoom-in; }
+.zoom-box .modal-image{ height:100%; max-height:none; background:#fff; }
+.zoom-box.zoomed{ cursor:zoom-out; }
+.zoom-box.zoomed .modal-image{ width:300%; max-width:none; height:auto; }
+.full-link{ display:inline-block; margin-bottom:20px; color:var(--accent); font-weight:700; }
 </style>
 </head>
 <body>
@@ -223,11 +233,12 @@ body.modal-open{ overflow:hidden; }
   </div>
 </div>
 
-<div class="modal" id="modal">
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
   <div class="modal-content">
     <button class="modal-close" id="modalClose">×</button>
-    <img src="" alt="" class="modal-image" id="modalImage">
+    <div class="zoom-box" id="zoomBox" tabindex="0" role="button" aria-label="Zoom"><img src="" alt="" class="modal-image" id="modalImage"></div>
     <div class="modal-info">
+      <a class="full-link" id="fullLink" target="_blank" rel="noopener" data-fr="Ouvrir en pleine résolution" data-en="Open in full resolution">Ouvrir en pleine résolution</a>
       <h2 class="modal-title" id="modalTitle"></h2>
       <p class="modal-description" id="modalDesc"></p>
       <div class="modal-details">
@@ -292,13 +303,13 @@ const maps = [
     catLabel:{fr:"Urbanisme",en:"Urban Planning"}, year:"2023", loc:{fr:"Abidjan, CI",en:"Abidjan, CI"}, scale:"1:10 000",
     tags:[{fr:"Transport",en:"Transport"},{fr:"Réseau",en:"Network"},{fr:"ArcNetwork",en:"ArcNetwork"}] },
 
-  { cats:['thematique','urbain'], img:"https://github.com/Jeant-Tim/Maps/blob/main/Localisation_Siporex_Yopougon_Sable.png?raw=true",
+  { cats:['thematique','urbain'], img:"https://github.com/Jeant-Tim/Maps/blob/main/Carte de localisation siporex et sable.png?raw=true",
     title:{fr:"Siporex et gare de Yopougon Sable",en:"Siporex and Yopougon Sable Station"},
     desc:{fr:"Localisation des lieux enquêtés à Yopougon, avec les axes routiers, les pharmacies et le commissariat du 23e arrondissement.",en:"Location of the survey sites in Yopougon, with main roads, pharmacies and the 23rd district police station."},
     catLabel:{fr:"Localisation",en:"Location"}, year:"2026", loc:{fr:"Yopougon, Abidjan",en:"Yopougon, Abidjan"}, scale:"Barre 200 m",
     tags:[{fr:"Cartographie",en:"Cartography"},{fr:"Localisation",en:"Location"},{fr:"OpenStreetMap",en:"OpenStreetMap"},{fr:"Données terrain",en:"Field data"},{fr:"Transport",en:"Transport"}] },
 
-  { cats:['thematique','urbain'], img:"https://github.com/Jeant-Tim/Maps/blob/main/Localisation_Echangeur_Riviera_2.png?raw=true",
+  { cats:['thematique','urbain'], img:"https://github.com/Jeant-Tim/Maps/blob/main/Carte de localisation de l'échangeur de Riviera 2.png?raw=true",
     title:{fr:"Échangeur de la Riviera 2",en:"Riviera 2 Interchange"},
     desc:{fr:"Localisation de l'échangeur enquêté à Cocody, avec les voies d'accès, les établissements scolaires et les pharmacies.",en:"Location of the surveyed interchange in Cocody, with access roads, schools and pharmacies."},
     catLabel:{fr:"Localisation",en:"Location"}, year:"2026", loc:{fr:"Cocody, Abidjan",en:"Cocody, Abidjan"}, scale:"Barre 100 m",
@@ -408,7 +419,7 @@ function getFiltered(){
 function cardHTML(m){
   const tagsHTML = m.tags.map(t=>`<span>${t[currentLang]}</span>`).join('');
   return `
-    <div class="map-card">
+    <div class="map-card" tabindex="0" role="button">
       <div class="map-cover">
         <img src="${m.img}" alt="${m.title[currentLang]}" loading="lazy">
         <div class="map-overlay">
@@ -441,6 +452,7 @@ function renderPage(){
   // wire click -> modal
   Array.from(grid.children).forEach((el, i)=>{
     el.addEventListener('click', ()=> openModal(pageItems[i]));
+    el.addEventListener('keydown', e=>{ if(e.key==='Enter' || e.key===' '){ e.preventDefault(); openModal(pageItems[i]); } });
     requestAnimationFrame(()=> setTimeout(()=> el.classList.add('visible'), i * 60));
   });
 
@@ -479,9 +491,26 @@ const modalScale = document.getElementById('modalScale');
 const modalCat = document.getElementById('modalCat');
 const modalTags = document.getElementById('modalTags');
 let scrollPos = 0;
+let lastFocus = null;
+const zoomBox = document.getElementById('zoomBox');
+function toggleZoom(){ zoomBox.classList.toggle('zoomed'); }
+zoomBox.addEventListener('click', toggleZoom);
+zoomBox.addEventListener('keydown', e=>{ if(e.key==='Enter' || e.key===' '){ e.preventDefault(); toggleZoom(); } });
+// garde le focus dans la fenêtre ouverte
+modal.addEventListener('keydown', e=>{
+  if(e.key!=='Tab') return;
+  const f = modal.querySelectorAll('button, [href], [tabindex="0"]');
+  const first = f[0], last = f[f.length-1];
+  if(e.shiftKey && document.activeElement===first){ e.preventDefault(); last.focus(); }
+  else if(!e.shiftKey && document.activeElement===last){ e.preventDefault(); first.focus(); }
+});
 
 function openModal(m){
   scrollPos = window.pageYOffset || document.documentElement.scrollTop;
+  lastFocus = document.activeElement;
+  zoomBox.classList.remove('zoomed');
+  zoomBox.scrollTo(0,0);
+  document.getElementById('fullLink').href = m.img;
   modalImage.src = m.img;
   modalImage.alt = m.title[currentLang];
   modalTitle.textContent = m.title[currentLang];
@@ -494,6 +523,7 @@ function openModal(m){
   modal.style.display = 'flex';
   document.body.classList.add('modal-open');
   requestAnimationFrame(()=> modal.classList.add('active'));
+  setTimeout(()=> document.getElementById('modalClose').focus(), 50);
 }
 function closeModal(){
   modal.classList.remove('active');
@@ -501,6 +531,7 @@ function closeModal(){
     modal.style.display = 'none';
     document.body.classList.remove('modal-open');
     window.scrollTo(0, scrollPos);
+    if(lastFocus) lastFocus.focus({preventScroll:true});
   }, 300);
 }
 document.getElementById('modalClose').addEventListener('click', closeModal);
