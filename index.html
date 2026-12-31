@@ -281,6 +281,11 @@ h1,h2,h3,h4{ font-family:var(--disp); font-weight:700; letter-spacing:-0.02em; }
   .container{ padding:0 18px; }
   .exp-item, .contact-card{ padding:20px; }
 }
+.stats{ display:grid; grid-template-columns:repeat(4,1fr); gap:20px; }
+.stats div{ border-top:2px solid var(--accent); padding-top:14px; }
+.stats strong{ display:block; font-family:var(--disp); font-size:2.2rem; line-height:1.2; }
+.stats span{ color:var(--text-mute); font-size:.9rem; }
+@media (max-width:700px){ .stats{ grid-template-columns:1fr 1fr; } }
 </style>
 </head>
 <body>
@@ -289,9 +294,9 @@ h1,h2,h3,h4{ font-family:var(--disp); font-weight:700; letter-spacing:-0.02em; }
   <div class="nav-inner">
     <a href="#hero" class="nav-avatar"><img src="https://github.com/goueu-jean/goueu-jean.github.io/blob/main/Photos/Jean.jpg?raw=true" alt="JTG"></a>
     <ul class="nav-links" id="navLinks">
-      <li><a href="#experience" data-key="nav_exp">Expérience</a></li>
       <li><a href="#projects" data-key="nav_projects">Projets</a></li>
       <li><a href="#services" data-key="nav_services">Services</a></li>
+      <li><a href="#experience" data-key="nav_exp">Expérience</a></li>
       <li><a href="./cartotheque.html" data-key="nav_cartotheque">Cartothèque</a></li>
       <li><a href="#contact" data-key="nav_contact">Contact</a></li>
     </ul>
@@ -314,16 +319,13 @@ h1,h2,h3,h4{ font-family:var(--disp); font-weight:700; letter-spacing:-0.02em; }
       <div class="hero-eyebrow reveal"><span class="pulse"></span> <span data-key="hero_available">Disponible pour de nouveaux projets — Abidjan, Côte d'Ivoire</span></div>
       <h1 class="reveal">Jean Timothé Goueu<br><span class="accent" data-key="hero_title">Ingénieur Géomatique</span></h1>
       <p class="hero-tagline reveal" data-key="hero_tagline">Géomaticien de métier, passionné par les données spatiales.</p>
-      <p class="lead reveal" data-key="hero_lead">
-      Je transforme les données géographiques en outils de décision pour les institutions, collectivités et ONG en 
-      Côte d'Ivoire : WebGIS, cartographie, télédétection, analyses spatiales et modélisation drone.
-      </p>
+      <p class="lead reveal" data-key="hero_lead">Plus de 3 ans d'expérience en géoportails, bases de données géospatiales et collecte terrain. J'administre aujourd'hui le géoportail de la commune de Jacqueville et je transforme les données géographiques en outils de décision.</p>
       <div class="hero-cta reveal">
         <a href="#projects" class="btn btn-solid" data-key="hero_cta_projects">Voir mes projets</a>
-        <a href="CV_Jean_Timothe_Goueu.pdf" download class="btn btn-outline"><i class="fas fa-download"></i> <span data-key="hero_cta_cv">Télécharger le CV</span></a>
+        <a href="CV_Goueu_Jean_Timothe_Geomaticien.pdf" download="CV_Goueu_Jean_Timothe_Geomaticien.pdf" class="btn btn-outline"><i class="fas fa-download"></i> <span data-key="hero_cta_cv">Télécharger le CV</span></a>
       </div>
       <div class="hero-stack reveal">
-        <span>ArcGIS</span><span>QGIS</span><span>PostGIS</span><span>Python</span><span>Leaflet</span><span>KoboCollect</span>
+        <span>ArcGIS Pro</span><span>ArcGIS Online</span><span>QGIS</span><span>PostGIS</span><span>Python</span><span>Leaflet</span><span>KoboCollect</span>
       </div>
     </div>
 
@@ -335,225 +337,12 @@ h1,h2,h3,h4{ font-family:var(--disp); font-weight:700; letter-spacing:-0.02em; }
   </div>
 </section>
 
-<!-- ===================== SERVICES ===================== -->
-<section class="section" id="services">
-  <div class="container">
-    <div class="sec-header reveal">
-      <div class="eyebrow" data-key="services_eyebrow">Services</div>
-      <h2 class="sec-title" data-key="services_title">Ce que je peux faire pour vous</h2>
-      <p class="sec-sub" data-key="services_sub">Des solutions géomatiques sur mesure, de la donnée brute à l'outil de décision.</p>
-    </div>
-    <div class="services-grid reveal">
-      <div class="service-card">
-        <div class="service-ico"><i class="fas fa-earth-africa"></i></div>
-        <h3 data-key="s1_title">Géoportails & WebSIG</h3>
-        <p data-key="s1_desc">Portails cartographiques interactifs pour la visualisation et l'analyse territoriale.</p>
-        <div class="service-tags"><span>ArcGIS Online</span><span>Leaflet</span><span>Experience Builder</span></div>
-      </div>
-      <div class="service-card">
-        <div class="service-ico"><i class="fas fa-map-location-dot"></i></div>
-        <h3 data-key="s2_title">Cartographie thématique</h3>
-        <p data-key="s2_desc">Cartes claires et précises pour rapports, publications et prises de décision.</p>
-        <div class="service-tags"><span>QGIS</span><span>ArcGIS</span><span>Global Mapper</span><span>Google Earth Pro</span></div>
-      </div>
-      <div class="service-card">
-        <div class="service-ico"><i class="fas fa-clipboard-list"></i></div>
-        <h3 data-key="s3_title">Collecte de données terrain</h3>
-        <p data-key="s3_desc">Conception de formulaires et campagnes de collecte GPS sur le terrain.</p>
-        <div class="service-tags"><span>KoboCollect</span><span>Survey123</span></div>
-      </div>
-      <div class="service-card">
-        <div class="service-ico"><i class="fas fa-helicopter"></i></div>
-        <h3 data-key="s4_title">Drone & Photogrammétrie</h3>
-        <p data-key="s4_desc">Acquisition et traitement d'images aériennes pour modélisation 3D haute résolution.</p>
-        <div class="service-tags"><span>PIX4D</span><span>Metashape</span><span>Dronedeploy</span></div>
-      </div>
-      <div class="service-card">
-        <div class="service-ico"><i class="fas fa-database"></i></div>
-        <h3 data-key="s5_title">Bases de données spatiales</h3>
-        <p data-key="s5_desc">Structuration et administration de vos données géographiques à grande échelle.</p>
-        <div class="service-tags"><span>PostGIS</span><span>SQL</span></div>
-      </div>
-      <div class="service-card">
-        <div class="service-ico"><i class="fas fa-satellite"></i></div>
-        <h3 data-key="s6_title">Télédétection & Analyse</h3>
-        <p data-key="s6_desc">Transformation d'images satellites en indicateurs actionnables (NDVI, occupation du sol...).</p>
-        <div class="service-tags"><span>SNAP</span><span>ENVI</span><span>Google Earth Engin</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===================== EXPERIENCE ===================== -->
-<section class="section" id="experience" style="background:var(--bg-elev); border-top:1px solid var(--border); border-bottom:1px solid var(--border);">
-  <div class="container">
-    <div class="sec-header reveal">
-      <div class="eyebrow" data-key="exp_eyebrow">Parcours</div>
-      <h2 class="sec-title" data-key="exp_title">Expérience & Formation</h2>
-      <p class="sec-sub" data-key="exp_sub">Mon parcours professionnel, académique et associatif.</p>
-      <!-- Badge expérience avec calcul automatique -->
-      <div style="margin-top: 16px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap;" id="experienceBadge">
-        <span style="background: var(--accent); color: #0A0A0F; padding: 6px 18px; border-radius: 999px; font-family: var(--mono); font-size: .85rem; font-weight: 700; display: inline-flex; align-items: center; gap: 8px;">
-          <i class="fas fa-briefcase"></i> 
-          <span id="expYearsDisplay">3 ans d'expérience professionnelle</span>
-        </span>
-        <span style="color: var(--text-mute); font-size: .85rem; font-family: var(--mono); display: inline-flex; align-items: center; gap: 6px;">
-          <i class="fas fa-calendar-alt"></i> 
-          <span data-key="exp_start">Depuis juillet 2023</span>
-        </span>
-      </div>
-    </div>
-
-    <div class="filters reveal" id="expFilters">
-      <button class="filter-btn active" data-filter="all" data-key="filter_all">Tout</button>
-      <button class="filter-btn" data-filter="pro" data-key="filter_pro">Professionnel</button>
-      <button class="filter-btn" data-filter="formation" data-key="filter_formation">Formation</button>
-      <button class="filter-btn" data-filter="certif" data-key="filter_certif">Certifications</button>
-    </div>
-
-    <div class="exp-list reveal" id="expList">
-
-      <!-- EXPÉRIENCE 1 : Projet Géoportail de Jacqueville -->
-      <div class="exp-item" data-cat="pro">
-        <div class="exp-logo" style="background:var(--accent);">IRD</div>
-        <div class="exp-date" data-key="exp1_date">2025 – Aujourd'hui</div>
-        <div class="exp-body">
-          <h3 data-key="exp1_title">Ingénieur – Projet Géoportail de Jacqueville</h3>
-          <span class="org" data-key="exp1_org">Institut de Recherche pour le Développement, Abidjan</span>
-          <span class="exp-type" data-key="exp1_type">Projet</span>
-          <p class="exp-desc" data-key="exp1_desc">Conception et développement d'un géoportail interactif pour la commune de Jacqueville, intégration de données multi-sources et formation des équipes locales.</p>
-          <div class="exp-tags"><span>ArcGIS Online</span><span>Experience Builder</span><span>WebSIG</span></div>
-        </div>
-      </div>
-
-      <!-- EXPÉRIENCE 2 : Appui SIG – Enquête socio-démographique urbaine -->
-      <div class="exp-item" data-cat="pro">
-        <div class="exp-logo" style="background:var(--accent);">UJLoG</div>
-        <div class="exp-date" data-key="exp2_date">Juil. 2025 – Fév. 2026</div>
-        <div class="exp-body">
-          <h3 data-key="exp2_title">Appui SIG – Enquête socio-démographique urbaine</h3>
-          <span class="org" data-key="exp2_org">Université Jean Lorougnon Guédé, Daloa</span>
-          <span class="exp-type" data-key="exp2_type">Mission</span>
-          <p class="exp-desc" data-key="exp2_desc">Conception du questionnaire KoboCollect, structuration des données dans un SIG, analyse spatiale et production de cartes thématiques.</p>
-          <div class="exp-tags"><span>KoboCollect</span><span>ArcGIS</span><span>QGIS</span></div>
-        </div>
-      </div>
-
-      <!-- EXPÉRIENCE 3 : Ingénieur Géomatique -->
-      <div class="exp-item" data-cat="pro">
-        <div class="exp-logo" style="background:var(--accent);">IRD</div>
-        <div class="exp-date" data-key="exp3_date">Depuis 10/2024</div>
-        <div class="exp-body">
-          <h3 data-key="exp3_title">Ingénieur Géomatique</h3>
-          <span class="org" data-key="exp3_org">Institut de Recherche pour le Développement, Abidjan</span>
-          <span class="exp-type" data-key="exp3_type">Poste actuel</span>
-          <p class="exp-desc" data-key="exp3_desc">Responsable géomatique pour le IC-DKF Lab, conception d'une plateforme SIG pour le programme Eco2Dev et développement du géoportail de Jacqueville.</p>
-          <div class="exp-tags"><span>ArcGIS</span><span>QGIS</span><span>PostGIS</span><span>Python</span></div>
-        </div>
-      </div>
-
-      <!-- EXPÉRIENCE 4 : Assistant Géomatique et Enquêteur -->
-      <div class="exp-item" data-cat="pro">
-        <div class="exp-logo" style="background:var(--accent);">IRD</div>
-        <div class="exp-date" data-key="exp4_date">07/2023—09/2024</div>
-        <div class="exp-body">
-          <h3 data-key="exp4_title">Assistant Géomatique et Enquêteur</h3>
-          <span class="org" data-key="exp4_org">Institut de Recherche pour le Développement, Abidjan</span>
-          <span class="exp-type" data-key="exp4_type">Poste rémunéré</span>
-          <p class="exp-desc" data-key="exp4_desc">Création de bases de données SIG, photogrammétrie drone, développement WebSIG et appui au projet ECVPSurvey.</p>
-          <div class="exp-tags"><span>KoboCollect</span><span>Metashape</span><span>PIX4D</span></div>
-        </div>
-      </div>
-
-      <!-- FORMATIONS -->
-      <div class="exp-item" data-cat="formation">
-        <div class="exp-logo" style="background:var(--accent-3);">IUA</div>
-        <div class="exp-date" data-key="exp5_date">2022—2024</div>
-        <div class="exp-body">
-          <h3 data-key="exp5_title">Master Géomatique & Ingénierie de l'Environnement</h3>
-          <span class="org" data-key="exp5_org">Institut Universitaire d'Abidjan</span>
-          <span class="exp-type" data-key="exp5_type">Formation</span>
-          <p class="exp-desc" data-key="exp5_desc">Analyse spatiale, bases de données géographiques, télédétection, WebSIG.</p>
-          <div class="exp-tags"><span>SIG</span><span>Télédétection</span></div>
-        </div>
-      </div>
-
-      <div class="exp-item" data-cat="formation">
-        <div class="exp-logo" style="background:var(--accent-3);">IGT</div>
-        <div class="exp-date" data-key="exp6_date">2018—2022</div>
-        <div class="exp-body">
-          <h3 data-key="exp6_title">Master Géographie, aménagement du territoire</h3>
-          <span class="org" data-key="exp6_org">Université Félix Houphouët-Boigny, Abidjan</span>
-          <span class="exp-type" data-key="exp6_type">Formation</span>
-          <p class="exp-desc" data-key="exp6_desc">Cartographie appliquée, diagnostic territorial. Mémoire sur l'aménagement du quartier d'Abobo-Té.</p>
-          <div class="exp-tags"><span>Aménagement</span><span>Cartographie</span></div>
-        </div>
-      </div>
-
-      <div class="exp-item" data-cat="formation">
-        <div class="exp-logo" style="background:var(--accent-3);">IGT</div>
-        <div class="exp-date" data-key="exp7_date">2018—2022</div>
-        <div class="exp-body">
-          <h3 data-key="exp7_title">Licence en Géographie</h3>
-          <span class="org" data-key="exp7_org">Université Félix Houphouët-Boigny, Abidjan</span>
-          <span class="exp-type" data-key="exp7_type">Formation</span>
-          <p class="exp-desc" data-key="exp7_desc">Cartographie appliquée, SIG, diagnostic territorial.</p>
-          <div class="exp-tags"><span>Géographie</span></div>
-        </div>
-      </div>
-
-      <!-- CERTIFICATIONS -->
-      <div class="exp-item" data-cat="certif">
-        <div class="exp-logo" style="background:var(--accent-2);"><i class="fas fa-code"></i></div>
-        <div class="exp-date" data-key="exp8_date">Certification</div>
-        <div class="exp-body">
-          <h3 data-key="exp8_title">Programmation Python Essentials</h3>
-          <span class="org" data-key="exp8_org">GOMYCODE</span>
-          <span class="exp-type" data-key="exp8_type">Certification</span>
-          <p class="exp-desc" data-key="exp8_desc">Fondamentaux de la programmation Python appliqués au traitement de données.</p>
-          <div class="exp-tags"><span>Python</span></div>
-        </div>
-      </div>
-
-      <div class="exp-item" data-cat="certif">
-        <div class="exp-logo" style="background:var(--accent-2);"><i class="fas fa-helicopter"></i></div>
-        <div class="exp-date" data-key="exp9_date">Certification</div>
-        <div class="exp-body">
-          <h3 data-key="exp9_title">Formation Drone Mapping</h3>
-          <span class="org" data-key="exp9_org">Agence de Formation Professionnelle</span>
-          <span class="exp-type" data-key="exp9_type">Certification</span>
-          <p class="exp-desc" data-key="exp9_desc">Pilotage de drone et traitement photogrammétrique pour la cartographie.</p>
-          <div class="exp-tags"><span>Drone</span><span>Photogrammétrie</span></div>
-        </div>
-      </div>
-
-      <div class="exp-item" data-cat="certif">
-        <div class="exp-logo" style="background:var(--accent-2);"><i class="fas fa-trophy"></i></div>
-        <div class="exp-date" data-key="exp10_date">Certification</div>
-        <div class="exp-body">
-          <h3 data-key="exp10_title">Hackathon des Startups</h3>
-          <span class="org" data-key="exp10_org">EO for Wetlands and Floods Monitoring</span>
-          <span class="exp-type" data-key="exp10_type">Certification</span>
-          <p class="exp-desc" data-key="exp10_desc">Participation à un hackathon sur l'observation de la Terre appliquée aux zones humides et inondations.</p>
-          <div class="exp-tags"><span>Earth Observation</span></div>
-        </div>
-      </div>
-
-      <div class="exp-item" data-cat="certif">
-        <div class="exp-logo" style="background:var(--accent-2);"><i class="fas fa-flask"></i></div>
-        <div class="exp-date" data-key="exp11_date">Certification</div>
-        <div class="exp-body">
-          <h3 data-key="exp11_title">Attestation de Recherche Expérimentale</h3>
-          <span class="org" data-key="exp11_org">IRD</span>
-          <span class="exp-type" data-key="exp11_type">Certification</span>
-          <p class="exp-desc" data-key="exp11_desc">Reconnaissance des travaux de recherche appliquée menés au sein de l'IRD.</p>
-          <div class="exp-tags"><span>Recherche</span></div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
+<div class="container stats reveal">
+  <div><strong>40</strong><span data-key="stat1">couches thématiques</span></div>
+  <div><strong>15+</strong><span data-key="stat2">cartes Web interactives</span></div>
+  <div><strong>8</strong><span data-key="stat3">jeux de données administrés</span></div>
+  <div><strong>500+</strong><span data-key="stat4">personnes enquêtées à Daloa</span></div>
+</div>
 
 <!-- ===================== PROJECTS ===================== -->
 <section class="section" id="projects">
@@ -603,7 +392,7 @@ h1,h2,h3,h4{ font-family:var(--disp); font-weight:700; letter-spacing:-0.02em; }
         </div>
         <div class="project-body">
           <h3 data-key="proj3_title">ECVPSurvey</h3>
-          <p data-key="proj3_desc">Cartographie interactive des données d'enquête environnementales du cordon littoral de Jacqueville.</p>
+          <p data-key="proj3_desc">Carte Web des résultats de l'enquête environnementale du cordon littoral de Jacqueville : 42 enquêtés géolocalisés et photos des lieux.</p>
           <div class="project-tags"><span>KoboCollect</span><span>Experience Builder</span></div>
           <div class="project-links"><a href="https://experience.arcgis.com/experience/2f357a8c8fae487a8627c648f785ea90" target="_blank" data-key="proj3_link">Voir le projet <i class="fas fa-arrow-up-right-from-square"></i></a></div>
         </div>
@@ -615,7 +404,7 @@ h1,h2,h3,h4{ font-family:var(--disp); font-weight:700; letter-spacing:-0.02em; }
         </div>
         <div class="project-body">
           <h3 data-key="proj4_title">Enquête urbaine — Daloa</h3>
-          <p data-key="proj4_desc">Traitement spatial et cartes thématiques sur les dynamiques migratoires à partir de données KoboCollect.</p>
+          <p data-key="proj4_desc">Enquête KoboCollect auprès de plus de 500 personnes, 10 cartes thématiques et application web de diffusion.</p>
           <div class="project-tags"><span>KoboCollect</span><span>ArcGIS</span></div>
           <div class="project-links"><a href="https://experience.arcgis.com/experience/e692bba7182d45b3bac9ce775d5b66e5" target="_blank" data-key="proj4_link">Voir le projet <i class="fas fa-arrow-up-right-from-square"></i></a></div>
         </div>
@@ -661,6 +450,226 @@ h1,h2,h3,h4{ font-family:var(--disp); font-weight:700; letter-spacing:-0.02em; }
   </div>
 </section>
 
+<!-- ===================== SERVICES ===================== -->
+<section class="section" id="services" style="background:var(--bg-elev); border-top:1px solid var(--border); border-bottom:1px solid var(--border);">
+  <div class="container">
+    <div class="sec-header reveal">
+      <div class="eyebrow" data-key="services_eyebrow">Services</div>
+      <h2 class="sec-title" data-key="services_title">Ce que je peux faire pour vous</h2>
+      <p class="sec-sub" data-key="services_sub">Des solutions géomatiques sur mesure, de la donnée brute à l'outil de décision.</p>
+    </div>
+    <div class="services-grid reveal">
+      <div class="service-card">
+        <div class="service-ico"><i class="fas fa-earth-africa"></i></div>
+        <h3 data-key="s1_title">Géoportails & WebSIG</h3>
+        <p data-key="s1_desc">Portails cartographiques interactifs pour la visualisation et l'analyse territoriale.</p>
+        <div class="service-tags"><span>ArcGIS Online</span><span>Leaflet</span><span>Experience Builder</span></div>
+      </div>
+      <div class="service-card">
+        <div class="service-ico"><i class="fas fa-map-location-dot"></i></div>
+        <h3 data-key="s2_title">Cartographie thématique</h3>
+        <p data-key="s2_desc">Cartes claires et précises pour rapports, publications et prises de décision.</p>
+        <div class="service-tags"><span>QGIS</span><span>ArcGIS</span><span>Global Mapper</span><span>Google Earth Pro</span></div>
+      </div>
+      <div class="service-card">
+        <div class="service-ico"><i class="fas fa-clipboard-list"></i></div>
+        <h3 data-key="s3_title">Collecte de données terrain</h3>
+        <p data-key="s3_desc">Conception de formulaires et campagnes de collecte GPS sur le terrain.</p>
+        <div class="service-tags"><span>KoboCollect</span><span>Survey123</span><span>Levés GPS</span></div>
+      </div>
+      <div class="service-card">
+        <div class="service-ico"><i class="fas fa-helicopter"></i></div>
+        <h3 data-key="s4_title">Drone & Photogrammétrie</h3>
+        <p data-key="s4_desc">Acquisition et traitement d'images aériennes pour modélisation 3D haute résolution.</p>
+        <div class="service-tags"><span>PIX4D</span><span>Metashape</span><span>Dronedeploy</span></div>
+      </div>
+      <div class="service-card">
+        <div class="service-ico"><i class="fas fa-database"></i></div>
+        <h3 data-key="s5_title">Bases de données spatiales</h3>
+        <p data-key="s5_desc">Structuration, métadonnées, contrôle qualité et administration de vos données géographiques.</p>
+        <div class="service-tags"><span>PostGIS</span><span>pgAdmin</span><span>Géodatabases</span></div>
+      </div>
+      <div class="service-card">
+        <div class="service-ico"><i class="fas fa-satellite"></i></div>
+        <h3 data-key="s6_title">Télédétection & Analyse</h3>
+        <p data-key="s6_desc">Transformation d'images satellites en indicateurs actionnables (NDVI, occupation du sol...).</p>
+        <div class="service-tags"><span>SNAP</span><span>ENVI</span><span>Google Earth Engine</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== EXPERIENCE ===================== -->
+<section class="section" id="experience">
+  <div class="container">
+    <div class="sec-header reveal">
+      <div class="eyebrow" data-key="exp_eyebrow">Parcours</div>
+      <h2 class="sec-title" data-key="exp_title">Expérience & Formation</h2>
+      <p class="sec-sub" data-key="exp_sub">Mon parcours professionnel, académique et associatif.</p>
+      <!-- Badge expérience avec calcul automatique -->
+      <div style="margin-top: 16px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap;" id="experienceBadge">
+        <span style="background: var(--accent); color: #0A0A0F; padding: 6px 18px; border-radius: 999px; font-family: var(--mono); font-size: .85rem; font-weight: 700; display: inline-flex; align-items: center; gap: 8px;">
+          <i class="fas fa-briefcase"></i> 
+          <span id="expYearsDisplay">Plus de 3 ans d'expérience professionnelle</span>
+        </span>
+        <span style="color: var(--text-mute); font-size: .85rem; font-family: var(--mono); display: inline-flex; align-items: center; gap: 6px;">
+          <i class="fas fa-calendar-alt"></i> 
+          <span data-key="exp_start">Depuis août 2023</span>
+        </span>
+      </div>
+    </div>
+
+    <div class="filters reveal" id="expFilters">
+      <button class="filter-btn active" data-filter="all" data-key="filter_all">Tout</button>
+      <button class="filter-btn" data-filter="pro" data-key="filter_pro">Professionnel</button>
+      <button class="filter-btn" data-filter="formation" data-key="filter_formation">Formation</button>
+      <button class="filter-btn" data-filter="certif" data-key="filter_certif">Certifications</button>
+    </div>
+
+    <div class="exp-list reveal" id="expList">
+
+      <!-- EXPÉRIENCE 1 : Projet Géoportail de Jacqueville -->
+      <div class="exp-item" data-cat="pro">
+        <div class="exp-logo" style="background:var(--accent);">US</div>
+        <div class="exp-date" data-key="exp1_date">Août 2026 – Aujourd'hui</div>
+        <div class="exp-body">
+          <h3 data-key="exp1_title">Ingénieur en géomatique</h3>
+          <span class="org" data-key="exp1_org">Institut Universitaire du Sud (Univ-Sud) – Observatoire participatif de la qualité de l'environnement, Jacqueville</span>
+          <span class="exp-type" data-key="exp1_type">Poste actuel</span>
+          <p class="exp-desc" data-key="exp1_desc">Conception, déploiement et administration du géoportail de Jacqueville : une quarantaine de couches thématiques et plus de 15 cartes Web, mises à jour chaque mois. Collecte participative avec des élèves et étudiants, diffusion des données aux chercheurs, autorités locales et internautes.</p>
+          <div class="exp-tags"><span>ArcGIS Online</span><span>Experience Builder</span><span>WebSIG</span><span>KoboCollect</span></div>
+        </div>
+      </div>
+
+      <!-- EXPÉRIENCE 3 : Ingénieur Géomatique -->
+      <div class="exp-item" data-cat="pro">
+        <div class="exp-logo" style="background:var(--accent);">IRD</div>
+        <div class="exp-date" data-key="exp3_date">Oct. 2024 – Juil. 2026</div>
+        <div class="exp-body">
+          <h3 data-key="exp3_title">Responsable géomatique</h3>
+          <span class="org" data-key="exp3_org">Institut de Recherche pour le Développement, Abidjan</span>
+          <span class="exp-type" data-key="exp3_type">Poste</span>
+          <p class="exp-desc" data-key="exp3_desc">Responsable géomatique du IC-DFK Lab. Administration de 8 jeux de données sur Dataverse, plateforme SIG Eco2Dev (23 594 ha, 7 localités), orthomosaïque drone et carte d'occupation du sol d'une partie de la forêt classée de Yapo-Abbé (300 ha).</p>
+          <div class="exp-tags"><span>ArcGIS Pro</span><span>PostGIS</span><span>Dataverse</span><span>Metashape</span></div>
+        </div>
+      </div>
+
+      <!-- EXPÉRIENCE 4 : Assistant Géomatique et Enquêteur -->
+      <div class="exp-item" data-cat="pro">
+        <div class="exp-logo" style="background:var(--accent);">IRD</div>
+        <div class="exp-date" data-key="exp4_date">Août 2023 – Sept. 2024</div>
+        <div class="exp-body">
+          <h3 data-key="exp4_title">Assistant en géomatique et enquêteur</h3>
+          <span class="org" data-key="exp4_org">Institut de Recherche pour le Développement, Abidjan</span>
+          <span class="exp-type" data-key="exp4_type">Missions successives</span>
+          <p class="exp-desc" data-key="exp4_desc">Application WebSIG de lotissement, levés GPS pour 2 projets parcellaires, analyse d'images Sentinel-2 et ALOS PALSAR, enquête auprès de 42 personnes et carte Web du projet ECVPSurvey.</p>
+          <div class="exp-tags"><span>KoboCollect</span><span>GPS</span><span>ArcGIS Online</span><span>Télédétection</span></div>
+        </div>
+      </div>
+
+      <!-- EXPÉRIENCE 2 : Appui SIG – Enquête socio-démographique urbaine -->
+      <div class="exp-item" data-cat="pro">
+        <div class="exp-logo" style="background:var(--accent);">UJLoG</div>
+        <div class="exp-date" data-key="exp2_date">Juil. 2025, janv. et oct. 2026</div>
+        <div class="exp-body">
+          <h3 data-key="exp2_title">Appui SIG – Enquête socio-démographique urbaine</h3>
+          <span class="org" data-key="exp2_org">Université Jean Lorougnon Guédé, Daloa</span>
+          <span class="exp-type" data-key="exp2_type">3 missions</span>
+          <p class="exp-desc" data-key="exp2_desc">Questionnaire KoboCollect, gestion de 5 comptes d'enquêteurs pour plus de 500 enquêtés, analyse spatiale, 10 cartes thématiques et application web cartographique.</p>
+          <div class="exp-tags"><span>KoboCollect</span><span>ArcGIS</span><span>QGIS</span></div>
+        </div>
+      </div>
+
+      <!-- FORMATIONS -->
+      <div class="exp-item" data-cat="formation">
+        <div class="exp-logo" style="background:var(--accent-3);">IUA</div>
+        <div class="exp-date" data-key="exp5_date">2022—2024</div>
+        <div class="exp-body">
+          <h3 data-key="exp5_title">Master Géomatique & Ingénierie de l'Environnement et de l'Aménagement</h3>
+          <span class="org" data-key="exp5_org">Institut Universitaire d'Abidjan</span>
+          <span class="exp-type" data-key="exp5_type">Formation</span>
+          <p class="exp-desc" data-key="exp5_desc">Mémoire : SIG et intégration foncière urbaine, développement d'une application de gestion cartographique des terrains au service des aménageurs.</p>
+          <div class="exp-tags"><span>SIG</span><span>Télédétection</span></div>
+        </div>
+      </div>
+
+      <div class="exp-item" data-cat="formation">
+        <div class="exp-logo" style="background:var(--accent-3);">IGT</div>
+        <div class="exp-date" data-key="exp6_date">2018—2022</div>
+        <div class="exp-body">
+          <h3 data-key="exp6_title">Master de recherche en Géographie, aménagement du territoire</h3>
+          <span class="org" data-key="exp6_org">Université Félix Houphouët-Boigny, Abidjan</span>
+          <span class="exp-type" data-key="exp6_type">Formation</span>
+          <p class="exp-desc" data-key="exp6_desc">Mémoire : « L'aménagement du quartier d'Abobo-Té », un quartier-village de la commune d'Abobo (Abidjan).</p>
+          <div class="exp-tags"><span>Aménagement</span><span>Cartographie</span></div>
+        </div>
+      </div>
+
+      <div class="exp-item" data-cat="formation">
+        <div class="exp-logo" style="background:var(--accent-3);">IGT</div>
+        <div class="exp-date" data-key="exp7_date">2015—2017</div>
+        <div class="exp-body">
+          <h3 data-key="exp7_title">Licence en Géographie</h3>
+          <span class="org" data-key="exp7_org">Université Félix Houphouët-Boigny, Abidjan</span>
+          <span class="exp-type" data-key="exp7_type">Formation</span>
+          <p class="exp-desc" data-key="exp7_desc">Cartographie appliquée, SIG, diagnostic territorial.</p>
+          <div class="exp-tags"><span>Géographie</span></div>
+        </div>
+      </div>
+
+      <!-- CERTIFICATIONS -->
+      <div class="exp-item" data-cat="certif">
+        <div class="exp-logo" style="background:var(--accent-2);"><i class="fas fa-code"></i></div>
+        <div class="exp-date" data-key="exp8_date">Avril – Juin 2024</div>
+        <div class="exp-body">
+          <h3 data-key="exp8_title">Programmation Python Essentials</h3>
+          <span class="org" data-key="exp8_org">GOMYCODE</span>
+          <span class="exp-type" data-key="exp8_type">Certification</span>
+          <p class="exp-desc" data-key="exp8_desc">Fondamentaux de la programmation Python appliqués au traitement de données.</p>
+          <div class="exp-tags"><span>Python</span></div>
+        </div>
+      </div>
+
+      <div class="exp-item" data-cat="certif">
+        <div class="exp-logo" style="background:var(--accent-2);"><i class="fas fa-helicopter"></i></div>
+        <div class="exp-date" data-key="exp9_date">Avril – Juin 2023</div>
+        <div class="exp-body">
+          <h3 data-key="exp9_title">Formation Drone Mapping</h3>
+          <span class="org" data-key="exp9_org">Agence de Formation Professionnelle</span>
+          <span class="exp-type" data-key="exp9_type">Certification</span>
+          <p class="exp-desc" data-key="exp9_desc">Pilotage de drone et traitement photogrammétrique pour la cartographie.</p>
+          <div class="exp-tags"><span>Drone</span><span>Photogrammétrie</span></div>
+        </div>
+      </div>
+
+      <div class="exp-item" data-cat="certif">
+        <div class="exp-logo" style="background:var(--accent-2);"><i class="fas fa-trophy"></i></div>
+        <div class="exp-date" data-key="exp10_date">Certification</div>
+        <div class="exp-body">
+          <h3 data-key="exp10_title">Hackathon des Startups</h3>
+          <span class="org" data-key="exp10_org">EO for Wetlands and Floods Monitoring</span>
+          <span class="exp-type" data-key="exp10_type">Certification</span>
+          <p class="exp-desc" data-key="exp10_desc">Participation à un hackathon sur l'observation de la Terre appliquée aux zones humides et inondations.</p>
+          <div class="exp-tags"><span>Earth Observation</span></div>
+        </div>
+      </div>
+
+      <div class="exp-item" data-cat="certif">
+        <div class="exp-logo" style="background:var(--accent-2);"><i class="fas fa-flask"></i></div>
+        <div class="exp-date" data-key="exp11_date">Certification</div>
+        <div class="exp-body">
+          <h3 data-key="exp11_title">Attestation de Recherche Expérimentale</h3>
+          <span class="org" data-key="exp11_org">IRD</span>
+          <span class="exp-type" data-key="exp11_type">Certification</span>
+          <p class="exp-desc" data-key="exp11_desc">Reconnaissance des travaux de recherche appliquée menés au sein de l'IRD.</p>
+          <div class="exp-tags"><span>Recherche</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
 <!-- ===================== CONTACT ===================== -->
 <section class="section" id="contact" style="background:var(--bg-elev); border-top:1px solid var(--border);">
   <div class="container">
@@ -692,7 +701,7 @@ h1,h2,h3,h4{ font-family:var(--disp); font-weight:700; letter-spacing:-0.02em; }
       <div class="ico"><i class="fas fa-file-arrow-down"></i></div>
       <h4 data-key="cv_title">Besoin d'un document imprimé ?</h4>
       <p data-key="cv_desc">Cliquez pour télécharger mon CV complet au format PDF.</p>
-      <a href="CV_Jean_Timothe_Goueu.pdf" download class="btn btn-solid" data-key="cv_btn">Télécharger le CV</a>
+      <a href="CV_Goueu_Jean_Timothe_Geomaticien.pdf" download="CV_Goueu_Jean_Timothe_Geomaticien.pdf" class="btn btn-solid" data-key="cv_btn">Télécharger le CV</a>
     </div>
 
     <div class="quote-card reveal">
@@ -710,6 +719,10 @@ h1,h2,h3,h4{ font-family:var(--disp); font-weight:700; letter-spacing:-0.02em; }
 // ================= TRANSLATIONS =================
 const translations = {
   fr: {
+    stat1: "couches thématiques",
+    stat2: "cartes Web interactives",
+    stat3: "jeux de données administrés",
+    stat4: "personnes enquêtées à Daloa",
     nav_exp: "Expérience",
     nav_projects: "Projets",
     nav_services: "Services",
@@ -719,7 +732,7 @@ const translations = {
     hero_available: "Disponible pour de nouveaux projets — Abidjan, Côte d'Ivoire",
     hero_title: "Ingénieur Géomatique",
     hero_tagline: "Géomaticien de métier, passionné par les données spatiales.",
-    hero_lead: "Je transforme les données géographiques en outils de décision pour les institutions, collectivités et ONG en Côte d'Ivoire : WebGIS, cartographie, télédétection, analyses spatiales et modélisation drone.",
+    hero_lead: "Plus de 3 ans d'expérience en géoportails, bases de données géospatiales et collecte terrain. J'administre aujourd'hui le géoportail de la commune de Jacqueville et je transforme les données géographiques en outils de décision.",
     hero_cta_projects: "Voir mes projets",
     hero_cta_cv: "Télécharger le CV",
     badge1_label: "Outil principal",
@@ -736,58 +749,58 @@ const translations = {
     s4_title: "Drone & Photogrammétrie",
     s4_desc: "Acquisition et traitement d'images aériennes pour modélisation 3D haute résolution.",
     s5_title: "Bases de données spatiales",
-    s5_desc: "Structuration et administration de vos données géographiques à grande échelle.",
+    s5_desc: "Structuration, métadonnées, contrôle qualité et administration de vos données géographiques.",
     s6_title: "Télédétection & Analyse",
     s6_desc: "Transformation d'images satellites en indicateurs actionnables (NDVI, occupation du sol...).",
     exp_eyebrow: "Parcours",
     exp_title: "Expérience & Formation",
     exp_sub: "Mon parcours professionnel, académique et associatif.",
-    exp_start: "Depuis juillet 2023",
+    exp_start: "Depuis août 2023",
     filter_all: "Tout",
     filter_pro: "Professionnel",
     filter_formation: "Formation",
     filter_certif: "Certifications",
-    exp1_date: "2025 – Aujourd'hui",
-    exp1_title: "Ingénieur – Projet Géoportail de Jacqueville",
-    exp1_org: "Institut de Recherche pour le Développement, Abidjan",
-    exp1_type: "Projet",
-    exp1_desc: "Conception et développement d'un géoportail interactif pour la commune de Jacqueville, intégration de données multi-sources et formation des équipes locales.",
-    exp2_date: "Juil. 2025 – Fév. 2026",
+    exp1_date: "Août 2026 – Aujourd'hui",
+    exp1_title: "Ingénieur en géomatique",
+    exp1_org: "Institut Universitaire du Sud (Univ-Sud) – Observatoire participatif de la qualité de l'environnement, Jacqueville",
+    exp1_type: "Poste actuel",
+    exp1_desc: "Conception, déploiement et administration du géoportail de Jacqueville : une quarantaine de couches thématiques et plus de 15 cartes Web, mises à jour chaque mois. Collecte participative avec des élèves et étudiants, diffusion des données aux chercheurs, autorités locales et internautes.",
+    exp2_date: "Juil. 2025, janv. et oct. 2026",
     exp2_title: "Appui SIG – Enquête socio-démographique urbaine",
     exp2_org: "Université Jean Lorougnon Guédé, Daloa",
-    exp2_type: "Mission",
-    exp2_desc: "Conception du questionnaire KoboCollect, structuration des données dans un SIG, analyse spatiale et production de cartes thématiques.",
-    exp3_date: "Depuis 10/2024",
-    exp3_title: "Ingénieur Géomatique",
+    exp2_type: "3 missions",
+    exp2_desc: "Questionnaire KoboCollect, gestion de 5 comptes d'enquêteurs pour plus de 500 enquêtés, analyse spatiale, 10 cartes thématiques et application web cartographique.",
+    exp3_date: "Oct. 2024 – Juil. 2026",
+    exp3_title: "Responsable géomatique",
     exp3_org: "Institut de Recherche pour le Développement, Abidjan",
-    exp3_type: "Poste actuel",
-    exp3_desc: "Responsable géomatique pour le IC-DKF Lab, conception d'une plateforme SIG pour le programme Eco2Dev et développement du géoportail de Jacqueville.",
-    exp4_date: "07/2023—09/2024",
-    exp4_title: "Assistant Géomatique et Enquêteur",
+    exp3_type: "Poste",
+    exp3_desc: "Responsable géomatique du IC-DFK Lab. Administration de 8 jeux de données sur Dataverse, plateforme SIG Eco2Dev (23 594 ha, 7 localités), orthomosaïque drone et carte d'occupation du sol d'une partie de la forêt classée de Yapo-Abbé (300 ha).",
+    exp4_date: "Août 2023 – Sept. 2024",
+    exp4_title: "Assistant en géomatique et enquêteur",
     exp4_org: "Institut de Recherche pour le Développement, Abidjan",
-    exp4_type: "Poste rémunéré",
-    exp4_desc: "Création de bases de données SIG, photogrammétrie drone, développement WebSIG et appui au projet ECVPSurvey.",
+    exp4_type: "Missions successives",
+    exp4_desc: "Application WebSIG de lotissement, levés GPS pour 2 projets parcellaires, analyse d'images Sentinel-2 et ALOS PALSAR, enquête auprès de 42 personnes et carte Web du projet ECVPSurvey.",
     exp5_date: "2022—2024",
-    exp5_title: "Master Géomatique & Ingénierie de l'Environnement",
+    exp5_title: "Master Géomatique & Ingénierie de l'Environnement et de l'Aménagement",
     exp5_org: "Institut Universitaire d'Abidjan",
     exp5_type: "Formation",
-    exp5_desc: "Analyse spatiale, bases de données géographiques, télédétection, WebSIG.",
+    exp5_desc: "Mémoire : SIG et intégration foncière urbaine, développement d'une application de gestion cartographique des terrains au service des aménageurs.",
     exp6_date: "2018—2022",
-    exp6_title: "Master Géographie, aménagement du territoire",
+    exp6_title: "Master de recherche en Géographie, aménagement du territoire",
     exp6_org: "Université Félix Houphouët-Boigny, Abidjan",
     exp6_type: "Formation",
-    exp6_desc: "Cartographie appliquée, diagnostic territorial. Mémoire sur l'aménagement du quartier d'Abobo-Té.",
-    exp7_date: "2018—2022",
+    exp6_desc: "Mémoire : « L'aménagement du quartier d'Abobo-Té », un quartier-village de la commune d'Abobo (Abidjan).",
+    exp7_date: "2015—2017",
     exp7_title: "Licence en Géographie",
     exp7_org: "Université Félix Houphouët-Boigny, Abidjan",
     exp7_type: "Formation",
     exp7_desc: "Cartographie appliquée, SIG, diagnostic territorial.",
-    exp8_date: "Certification",
+    exp8_date: "Avril – Juin 2024",
     exp8_title: "Programmation Python Essentials",
     exp8_org: "GOMYCODE",
     exp8_type: "Certification",
     exp8_desc: "Fondamentaux de la programmation Python appliqués au traitement de données.",
-    exp9_date: "Certification",
+    exp9_date: "Avril – Juin 2023",
     exp9_title: "Formation Drone Mapping",
     exp9_org: "Agence de Formation Professionnelle",
     exp9_type: "Certification",
@@ -815,10 +828,10 @@ const translations = {
     proj2_desc: "Tableau de bord analytique pour le suivi en temps réel des indicateurs environnementaux et urbains.",
     proj2_link: "Voir le dashboard",
     proj3_title: "ECVPSurvey",
-    proj3_desc: "Cartographie interactive des données d'enquête environnementales du cordon littoral de Jacqueville.",
+    proj3_desc: "Carte Web des résultats de l'enquête environnementale du cordon littoral de Jacqueville : 42 enquêtés géolocalisés et photos des lieux.",
     proj3_link: "Voir le projet",
     proj4_title: "Enquête urbaine — Daloa",
-    proj4_desc: "Traitement spatial et cartes thématiques sur les dynamiques migratoires à partir de données KoboCollect.",
+    proj4_desc: "Enquête KoboCollect auprès de plus de 500 personnes, 10 cartes thématiques et application web de diffusion.",
     proj4_link: "Voir le projet",
     proj5_title: "Gestion Urbaine",
     proj5_desc: "Système SIG complet pour la gestion des lotissements et données cadastrales.",
@@ -843,6 +856,10 @@ const translations = {
     footer: "Fait par Jean Timothé Goueu — © 2026"
   },
   en: {
+    stat1: "thematic layers",
+    stat2: "interactive web maps",
+    stat3: "datasets managed",
+    stat4: "people surveyed in Daloa",
     nav_exp: "Experience",
     nav_projects: "Projects",
     nav_services: "Services",
@@ -852,7 +869,7 @@ const translations = {
     hero_available: "Available for new projects — Abidjan, Ivory Coast",
     hero_title: "Geomatics Engineer",
     hero_tagline: "Geomatician by trade, passionate about spatial data.",
-    hero_lead: "I transform geographic data into decision-making tools for research institutions, local authorities and NGOs in Ivory Coast: WebGIS, cartography, remote sensing, spatial analysis and drone modeling.",
+    hero_lead: "Over 3 years of experience in geoportals, geospatial databases and field data collection. I currently manage the Jacqueville municipal geoportal and turn geographic data into decision-making tools.",
     hero_cta_projects: "View my projects",
     hero_cta_cv: "Download CV",
     badge1_label: "Main tool",
@@ -869,58 +886,58 @@ const translations = {
     s4_title: "Drone & Photogrammetry",
     s4_desc: "Acquisition and processing of aerial images for high-resolution 3D modeling.",
     s5_title: "Spatial Databases",
-    s5_desc: "Structuring and administration of your large-scale geographic data.",
+    s5_desc: "Structuring, metadata, quality control and administration of your geographic data.",
     s6_title: "Remote Sensing & Analysis",
     s6_desc: "Transforming satellite images into actionable indicators (NDVI, land use...).",
     exp_eyebrow: "Career",
     exp_title: "Experience & Education",
     exp_sub: "My professional, academic and associative journey.",
-    exp_start: "Since July 2023",
+    exp_start: "Since August 2023",
     filter_all: "All",
     filter_pro: "Professional",
     filter_formation: "Education",
     filter_certif: "Certifications",
-    exp1_date: "2025 – Today",
-    exp1_title: "Engineer – Jacqueville Geoportal Project",
-    exp1_org: "Institute of Research for Development, Abidjan",
-    exp1_type: "Project",
-    exp1_desc: "Design and development of an interactive geoportal for Jacqueville municipality, integration of multi-source data and training of local teams.",
-    exp2_date: "Jul. 2025 – Feb. 2026",
+    exp1_date: "Aug. 2026 – Today",
+    exp1_title: "Geomatics Engineer",
+    exp1_org: "University Institute of the South (Univ-Sud) – Participatory Environmental Quality Observatory, Jacqueville",
+    exp1_type: "Current position",
+    exp1_desc: "Design, deployment and administration of the Jacqueville geoportal: around forty thematic layers and more than 15 web maps, updated monthly. Participatory data collection with pupils and students, and data sharing with researchers, local authorities and web users.",
+    exp2_date: "Jul. 2025, Jan. & Oct. 2026",
     exp2_title: "GIS Support – Urban Socio-demographic Survey",
     exp2_org: "Jean Lorougnon Guédé University, Daloa",
-    exp2_type: "Mission",
-    exp2_desc: "Design of KoboCollect questionnaire, data structuring in GIS, spatial analysis and thematic mapping production.",
-    exp3_date: "Since 10/2024",
-    exp3_title: "Geomatics Engineer",
+    exp2_type: "3 assignments",
+    exp2_desc: "KoboCollect questionnaire, management of 5 surveyor accounts for over 500 respondents, spatial analysis, 10 thematic maps and a web mapping application.",
+    exp3_date: "Oct. 2024 – Jul. 2026",
+    exp3_title: "Geomatics Lead",
     exp3_org: "Institute of Research for Development, Abidjan",
-    exp3_type: "Current position",
-    exp3_desc: "Geomatics lead for the IC-DKF Lab, designing a GIS platform for the Eco2Dev program and developing the Jacqueville geoportal.",
-    exp4_date: "07/2023—09/2024",
+    exp3_type: "Position",
+    exp3_desc: "Geomatics lead of the IC-DFK Lab. Management of 8 datasets on Dataverse, Eco2Dev GIS platform (23,594 ha, 7 localities), drone orthomosaic and land cover map of part of the Yapo-Abbé classified forest (300 ha).",
+    exp4_date: "Aug. 2023 – Sept. 2024",
     exp4_title: "Geomatics Assistant & Surveyor",
     exp4_org: "Institute of Research for Development, Abidjan",
-    exp4_type: "Paid position",
-    exp4_desc: "Creation of GIS databases, drone photogrammetry, WebGIS development and support for the ECVPSurvey project.",
+    exp4_type: "Successive assignments",
+    exp4_desc: "Land subdivision WebGIS application, GPS surveys for 2 parcel projects, Sentinel-2 and ALOS PALSAR image analysis, survey of 42 people and web map for the ECVPSurvey project.",
     exp5_date: "2022—2024",
-    exp5_title: "Master in Geomatics & Environmental Engineering",
+    exp5_title: "Master in Geomatics, Environmental & Planning Engineering",
     exp5_org: "University Institute of Abidjan",
     exp5_type: "Education",
-    exp5_desc: "Spatial analysis, geographic databases, remote sensing, WebGIS.",
+    exp5_desc: "Thesis: GIS and urban land integration, a mapping application for land management serving planners.",
     exp6_date: "2018—2022",
-    exp6_title: "Master in Geography, Territorial Planning",
+    exp6_title: "Research Master in Geography, Territorial Planning",
     exp6_org: "Félix Houphouët-Boigny University, Abidjan",
     exp6_type: "Education",
-    exp6_desc: "Applied cartography, territorial diagnosis. Thesis on the planning of the Abobo-Té neighborhood.",
-    exp7_date: "2018—2022",
+    exp6_desc: "Thesis on the planning of Abobo-Té, a village neighbourhood in Abobo (Abidjan).",
+    exp7_date: "2015—2017",
     exp7_title: "Bachelor in Geography",
     exp7_org: "Félix Houphouët-Boigny University, Abidjan",
     exp7_type: "Education",
     exp7_desc: "Applied cartography, GIS, territorial diagnosis.",
-    exp8_date: "Certification",
+    exp8_date: "April – June 2024",
     exp8_title: "Python Programming Essentials",
     exp8_org: "GOMYCODE",
     exp8_type: "Certification",
     exp8_desc: "Fundamentals of Python programming applied to data processing.",
-    exp9_date: "Certification",
+    exp9_date: "April – June 2023",
     exp9_title: "Drone Mapping Training",
     exp9_org: "Professional Training Agency",
     exp9_type: "Certification",
@@ -942,16 +959,16 @@ const translations = {
     filter_recherche: "Research",
     filter_prive: "Private",
     proj1_title: "Jacqueville Geoportal",
-    proj1_desc: "IInteractive web portal for spatial data visualization and territorial analysis. A collaborative observatory designed to support urban planning, disaster risk reduction, and evidence-based territorial governance.",
+    proj1_desc: "Interactive web portal for spatial data visualization and territorial analysis. A collaborative observatory designed to support urban planning, disaster risk reduction, and evidence-based territorial governance.",
     proj1_link: "View the geoportal",
     proj2_title: "Territorial Monitoring Dashboard",
     proj2_desc: "Analytical dashboard for real-time monitoring of environmental and urban indicators.",
     proj2_link: "View the dashboard",
     proj3_title: "ECVPSurvey",
-    proj3_desc: "Interactive mapping of environmental survey data from the Jacqueville coastal strip.",
+    proj3_desc: "Web map of the Jacqueville coastal environmental survey results: 42 geolocated respondents and site photos.",
     proj3_link: "View the project",
     proj4_title: "Urban Survey — Daloa",
-    proj4_desc: "Spatial processing and thematic maps on migration dynamics using KoboCollect data.",
+    proj4_desc: "KoboCollect survey of over 500 people, 10 thematic maps and a web application to share results.",
     proj4_link: "View the project",
     proj5_title: "Urban Management",
     proj5_desc: "Complete GIS system for land subdivision management and cadastral data.",
@@ -1002,6 +1019,7 @@ function applyTranslations(lang) {
   // Mettre à jour les badges après traduction
   setTimeout(() => {
     updateProjectCount();
+    updateExperienceYears();
   }, 50);
 }
 
@@ -1017,7 +1035,7 @@ applyTranslations(currentLang);
 
 // ================= CALCULATE EXPERIENCE YEARS =================
 function calculateExperienceYears() {
-  const startDate = new Date(2023, 6, 3);
+  const startDate = new Date(2023, 7, 1);
   const now = new Date();
   
   let years = now.getFullYear() - startDate.getFullYear();
